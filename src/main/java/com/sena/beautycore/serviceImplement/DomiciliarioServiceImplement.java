@@ -97,7 +97,7 @@ public class DomiciliarioServiceImplement implements DomiciliariosService {
                 .usuario(domiciliarioGuardado)
                 .user(domiciliarioDto.getUser())
                 .pass(passwordEncoder.encode(domiciliarioDto.getPassword()))
-                .habilidato(true)
+                .habilitado(true)
                 .build();
 
         usuarioAuthRepository.save(auth);
