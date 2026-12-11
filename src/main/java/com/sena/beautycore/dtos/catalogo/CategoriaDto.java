@@ -1,4 +1,4 @@
-package com.sena.beautycore.dtos.Productos;
+package com.sena.beautycore.dtos.catalogo;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
