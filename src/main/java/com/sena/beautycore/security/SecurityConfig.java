@@ -218,9 +218,14 @@ public class SecurityConfig {
 
         // Orígenes autorizados para consumir nuestra API
         configuration.setAllowedOrigins(List.of(
-                "http://localhost:5173",
-                "http://localhost:3000"));
-
+        "http://localhost:5173",
+        "http://localhost:3000",
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "http://localhost:5501",
+        "http://127.0.0.1:5501",
+        "http://localhost:8081",
+        "http://127.0.0.1:8081"));
         // Métodos HTTP permitidos
         configuration.setAllowedMethods(List.of(
                 "GET",
