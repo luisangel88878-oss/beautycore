@@ -5,12 +5,16 @@ import org.mapstruct.Mapper;
 import com.sena.beautycore.dtos.pedidos.MetodoPagoDto;
 import com.sena.beautycore.models.pedidos.MetodoPago;
 
-@Mapper(componentModel = "spring")
+import org.mapstruct.Mapping;
 
+@Mapper(componentModel = "spring")
 public interface MetodoPagoMapper {
 
-    MetodoPago toEntidad(MetodoPagoDto dto);
+    // De MetodoPago a MetodoPagoDto
+    @Mapping(source = "id_Metodo_Pago", target = "id")
+    MetodoPagoDto toDto(MetodoPago metodoPago);
 
-    MetodoPagoDto toDto(MetodoPago entidad);
-
+    // De MetodoPagoDto a MetodoPago
+    @Mapping(source = "id", target = "id_Metodo_Pago")
+    MetodoPago toEntidad(MetodoPagoDto metodoPagoDto);
 }
