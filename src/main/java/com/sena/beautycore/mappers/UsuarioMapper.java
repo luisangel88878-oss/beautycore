@@ -4,39 +4,32 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 import com.sena.beautycore.dtos.UsuarioDto;
-import com.sena.beautycore.dtos.UsuarioDtoResponse;
 import com.sena.beautycore.models.Usuario;
+
 
 @Mapper(componentModel = "spring")
 public interface UsuarioMapper {
 
-    // convertir de Entidad a DTO
+    // De Usuario a UsuarioDto
+    @Mapping(source = "numIde", target = "numIden")
     @Mapping(source = "nom", target = "nomb")
     @Mapping(source = "ape", target = "apell")
+    @Mapping(source = "corr", target = "corre")
     @Mapping(source = "dir", target = "direc")
+    @Mapping(source = "fechaNac", target = "fechaNaci")
     @Mapping(source = "tel", target = "tele")
-    @Mapping(source = "correo", target = "correo")
-    @Mapping(source = "tipoDoc.nombre", target = "tipoDoc")
-    @Mapping(source = "numDoc", target = "numDoc")
-    @Mapping(source = "ciudad.nombre", target = "ciudad")
-    @Mapping(source = "ciudad.barrio.nombre", target = "barrio")
-    @Mapping(source = "genero.nombre" , target = "genero")
-    UsuarioDtoResponse convierteaDto(Usuario usuario);
+    @Mapping(target = "contraseña", ignore = true)
+    UsuarioDto toDto(Usuario usuario);
 
-    // Convertir de DTO a Entidad
+    // De UsuarioDto a Usuario
+    @Mapping(source = "numIden", target = "numIde")
     @Mapping(source = "nomb", target = "nom")
     @Mapping(source = "apell", target = "ape")
+    @Mapping(source = "corre", target = "corr")
+    @Mapping(source = "contraseña", target = "contraseña")
     @Mapping(source = "direc", target = "dir")
+    @Mapping(source = "fechaNaci", target = "fechaNac")
     @Mapping(source = "tele", target = "tel")
-    @Mapping(source = "correo", target = "correo")
-    @Mapping(source = "numDoc", target = "numDoc")
-   
-    // Las relaciones se asignan desde el services
-    @Mapping(target = "tipoDoc", ignore = true)
-    @Mapping(target = "ciudad", ignore = true)
-    @Mapping(target = "genero", ignore = true)
-
-
-    Usuario convierteaEntidad(UsuarioDto usuarioDto);
-
+    @Mapping(target = "id", ignore = true)
+    Usuario toEntidad(UsuarioDto usuarioDto);
 }

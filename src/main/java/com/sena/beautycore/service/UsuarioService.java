@@ -3,21 +3,28 @@ package com.sena.beautycore.service;
 import java.util.List;
 
 import com.sena.beautycore.dtos.UsuarioDto;
-import com.sena.beautycore.dtos.UsuarioDtoResponse;
+
+
 
 public interface UsuarioService {
 
-    UsuarioDtoResponse guardar(UsuarioDto usuarioDto);
+    //Registrar un nuevo usuario
+    UsuarioDto guardar(UsuarioDto usuarioDto);
 
-    List<UsuarioDtoResponse> listarTodos();
+// Registrar múltiples usuarios por lote
+    List<UsuarioDto> guardarTodos(List<UsuarioDto> usuarioDtos);
 
-    UsuarioDtoResponse buscarPorId(Long id);
+    // Listar todos los usuarios
+    List<UsuarioDto> listarTodos();
 
-    UsuarioDtoResponse buscarPorNumDoc(String numDoc);
+    // Consultar usuario por ID
+    UsuarioDto buscarPorId(long id);
 
-    UsuarioDtoResponse actualizar(Long id, UsuarioDto usuarioDto);
+    // Actualizar usuario
+    UsuarioDto actualizar(Long id, UsuarioDto usuarioDto);
 
-    void eliminar(Long id);
+    // Eliminar usuario
+    UsuarioDto eliminar(Long id);
 
 
 }

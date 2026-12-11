@@ -3,21 +3,25 @@ package com.sena.beautycore.service;
 import java.util.List;
 
 import com.sena.beautycore.dtos.ClienteDto;
-import com.sena.beautycore.dtos.ClienteDtoResponse;
+
+
 
 public interface ClienteService {
 
-    ClienteDtoResponse guardar(ClienteDto clienteDto);
+    // Registrar un nuevo cliente
+    ClienteDto guardar(ClienteDto clienteDto);
 
-    List<ClienteDtoResponse> listarTodos();
+    // Listar todos los clientes
+    List<ClienteDto> listarTodos();
 
-    ClienteDtoResponse buscaCliId(Long id);
+    // Consultar cliente por ID
+    ClienteDto buscarPorId(Long id);
 
-    ClienteDtoResponse actualizar(Long id, ClienteDto clienteDto);
+    // Actualizar cliente
+    ClienteDto actualizar(Long id, ClienteDto clienteDto);
 
-    ClienteDtoResponse buscarPorDocumento(Byte tipoDocId, String numDoc);
-
+    // Eliminar cliente
     void eliminar(Long id);
 
-
 }
+

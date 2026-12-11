@@ -10,24 +10,24 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.experimental.SuperBuilder;
+
 
 @Entity 
-@Table (name = "generos")
-@Getter 
-@Setter 
-@AllArgsConstructor 
+@Table (name = "genero")
+@Getter
+@Setter
 @NoArgsConstructor 
-@SuperBuilder 
-
+@AllArgsConstructor 
 public class Genero {
 
-    @Id 
-    @GeneratedValue (strategy = GenerationType.IDENTITY)
-    @Column (name = "genero_id")
-    private Byte id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "genero")
+    private Integer id_gen;
 
-    @Column (name = "genero", nullable = false, unique = true, length = 20)
+    @Column(name = "nombre", nullable = false, unique = true, length = 50)
     private String nombre;
 
+    @Column(name = "descripcion", length = 255)
+    private String descripcion;
 }

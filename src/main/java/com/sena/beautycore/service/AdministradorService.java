@@ -3,20 +3,26 @@ package com.sena.beautycore.service;
 import java.util.List;
 
 import com.sena.beautycore.dtos.AdministradorDto;
-import com.sena.beautycore.dtos.AdministradorDtoResponse;
+
 
 public interface AdministradorService {
 
-    AdministradorDtoResponse guardar(AdministradorDto administradorDto);
+    //Registrar un nuevo usuario
+    AdministradorDto guardar(AdministradorDto administradorDto);
 
-    List<AdministradorDtoResponse> listarTodos();
+// Registrar múltiples usuarios por lote
+    List<AdministradorDto> guardarTodos(List<AdministradorDto> administradorDtos);
 
-    AdministradorDtoResponse buscarId(Long id);
+    // Listar todos los usuarios
+    List<AdministradorDto> listarTodos();
 
-    AdministradorDtoResponse actualizar(Long id, AdministradorDto administradorDto);
+    // Consultar usuario por ID
+    AdministradorDto buscarPorId(long id);
 
-    AdministradorDtoResponse buscarPorDocumento(Byte tipoDocId, String numDoc);
+    // Actualizar usuario
+    AdministradorDto actualizar(Long id, AdministradorDto administradorDto);
 
+    // Eliminar usuario
     void eliminar(Long id);
 
 }

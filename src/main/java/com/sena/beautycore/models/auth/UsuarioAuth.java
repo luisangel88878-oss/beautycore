@@ -1,21 +1,22 @@
 package com.sena.beautycore.models.auth;
 
-import java.util.Set;
-import java.time.LocalDateTime;
-import java.util.HashSet;
-
-import com.sena.beautycore.models.Usuario;
-
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.JoinTable;
 import jakarta.persistence.Id;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+
+import java.time.LocalDateTime;
+import java.util.HashSet;
+import java.util.Set;
+
+import com.sena.beautycore.models.Usuario;
+
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
@@ -29,32 +30,23 @@ import lombok.Setter;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-
 public class UsuarioAuth {
 
     @Id
     private Long id;
 
-    // Realcion con Usuario es decir el perfil
-    @MapsId // permite que usuarioAuth comparta identificador con Usuario
-    @OneToOne(fetch = FetchType.LAZY) // Cada Usuario tiene un unico registro de atenticación
+    @MapsId
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
 
-    // Credenciales de acceso
     @Column(name = "username", nullable = false, unique = true, length = 80)
     private String user;
 
-    @Column(name = "passwprd", nullable = false) // no lleva longitud debido que es un dato encriptado
+    @Column(name = "password", nullable = false)
     private String pass;
 
-    // Roles asignados al usuario
-    @ManyToMany() // Un usuario puede tener varios roles
-    @JoinTable(name = "usuarios_auth_roles", joinColumns = @JoinColumn(name = "usuario_auth_id"), inverseJoinColumns = @JoinColumn(name = "rol_id"))
     @Builder.Default
-    private Set<Rol> roles = new HashSet<>();
-
-    // Estado de cuenta
     @Column(name = "habilitado", nullable = false)
     private boolean habilitado = true;
 
@@ -64,4 +56,10 @@ public class UsuarioAuth {
 
     @Column(name = "bloqueado_hasta")
     private LocalDateTime bloqueadoHasta;
+
+    @OneToMany(mappedBy = "usuarioAuth", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private Set<UsuarioAuthRol> roles = new HashSet<>();
+
 }
+

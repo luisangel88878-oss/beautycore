@@ -4,20 +4,21 @@ import java.util.List;
 
 import com.sena.beautycore.dtos.DomiciliarioDto;
 import com.sena.beautycore.dtos.DomiciliarioDtoResponse;
-
 public interface DomiciliariosService {
 
+    // Registrar un nuevo domiciliario
     DomiciliarioDtoResponse guardar(DomiciliarioDto domiciliarioDto);
 
+    // Listar todos los domiciliarios
     List<DomiciliarioDtoResponse> listarTodos();
 
-    DomiciliarioDtoResponse buscaDomId(Long id);
+    // Consultar domiciliario por ID
+    DomiciliarioDtoResponse buscarPorId(Long id);
 
+    // Actualizar domiciliario
     DomiciliarioDtoResponse actualizar(Long id, DomiciliarioDto domiciliarioDto);
 
-    DomiciliarioDtoResponse buscarPorDocumento(Byte tipoDocId, String numDoc);
-
+    // Eliminar domiciliario
     void eliminar(Long id);
-
 
 }

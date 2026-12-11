@@ -11,14 +11,10 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @NoArgsConstructor
 @SuperBuilder
+public class DomiciliarioDtoResponse {
 
-public class DomiciliarioDtoResponse extends UsuarioDtoResponse {
-
-
-    private String tipVehi;
-    private  String placa;
-    private String zonaEntre;
-
-    private String nomTipoDoc;
-
+    private Long domiciliario;
+    private String nombre;
+    private String zonaEntrega;
+    private String telefono;
 }
