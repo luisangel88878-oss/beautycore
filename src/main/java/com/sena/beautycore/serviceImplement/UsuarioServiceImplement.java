@@ -122,7 +122,7 @@ public class UsuarioServiceImplement implements UsuarioService {
                                 // contraseña en texto plano.
 
                                 .pass(passwordEncoder.encode(usuarioDto.getPassword()))
-                                .habilidato(true)
+                                .habilitado(true)
                                 .build();
 
                 // 9. Guardar credenciales

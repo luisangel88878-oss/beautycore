@@ -94,7 +94,7 @@ public AdministradorDtoResponse guardar(AdministradorDto administradorDto){
                 .usuario(administradorGuardado)
                 .user(administradorDto.getUser())
                 .pass(passwordEncoder.encode(administradorDto.getPassword()))
-                .habilidato(administradorDto.getActivo() != null ? administradorDto.getActivo() : true)
+                .habilitado(administradorDto.getActivo() != null ? administradorDto.getActivo() : true)
                 .build();
 
         usuarioAuthRepository.save(auth);
