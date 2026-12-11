@@ -51,7 +51,7 @@ public class DetallesUsuarioService implements UserDetailsService {
         // Como 'Usuario' aún no expone password ni flags de bloqueo/activo,
         // se deja "{noop}" o el password si lo agregas/heredas; ajusta según tu modelo final
         return User.builder()
-                .username(usuario.getCorreo())
+                .username(usuario.getCorr())
                 .password("{noop}")
                 .authorities(autoridades)
                 .disabled(false)
