@@ -1,28 +1,30 @@
 package com.sena.beautycore.service.pedidos;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.List;
 
 import com.sena.beautycore.dtos.pedidos.PedidoDto;
-import com.sena.beautycore.dtos.pedidos.PedidoDtoResponse;
 
 public interface PedidoService {
 
-    // CRUD basico
-    PedidoDtoResponse crearPedido(PedidoDto pedidoDto);
-    List<PedidoDtoResponse> listarPedidos();
-    PedidoDtoResponse obtenerPorId(Integer id);
-    PedidoDtoResponse actualizarPedido(Integer id, PedidoDto pedidoDto);
-    void eliminarPedido(Integer id);
+    // Registrar un nuevo pedido
+    PedidoDto guardar(PedidoDto pedidoDto);
 
-    // Acciones rapidas de gestion
-    PedidoDtoResponse asignarDomiciliario(Integer idPedido, Long idDomiciliario);
-    PedidoDtoResponse cambiarEstado(Integer idPedido, Byte idEstadoPedido);
+    // Listar todos los pedidos
+    List<PedidoDto> listarTodos();
 
-    // Consultas personalizadas
-    PedidoDtoResponse buscarPorNumeroPedido(String numeroPedido);
-    List<PedidoDtoResponse> listarPorCliente(Long idCliente);
-    List<PedidoDtoResponse> listarPorDomiciliario(Long idDomiciliario);
-    List<PedidoDtoResponse> listarPorEstado(Byte idEstadoPedido);
-    List<PedidoDtoResponse> listarPorFecha(LocalDate fecha);
+    // Consultar pedido por ID
+    PedidoDto buscarPorId(Integer id);
+
+    // Actualizar pedido
+    PedidoDto actualizar(Integer id, PedidoDto pedidoDto);
+
+    // Eliminar pedido
+    void eliminar(Integer id);
+
+    // Calcular total del pedido
+    BigDecimal calcularTotal(Integer id, BigDecimal montoCalculado);
+
+    // Cambiar estado del pedido
+    PedidoDto cambiarEstado(Integer id, String nuevoEstado);
 }

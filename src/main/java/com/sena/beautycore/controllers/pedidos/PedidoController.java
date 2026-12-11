@@ -1,119 +1,355 @@
 package com.sena.beautycore.controllers.pedidos;
 
-import java.time.LocalDate;
-import java.util.List;
-
-import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import com.sena.beautycore.dtos.pedidos.PedidoDto;
-import com.sena.beautycore.dtos.pedidos.PedidoDtoResponse;
 import com.sena.beautycore.service.pedidos.PedidoService;
 
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+import java.math.BigDecimal;
+import java.util.List;
 
-@RestController 
-@RequestMapping ("api/pedidos")
-@RequiredArgsConstructor 
-@CrossOrigin(origins = "*")
+// Documentación Swagger - OpenAPI
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.media.ArraySchema;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@RestController
+@RequestMapping("/api/pedidos")
+
+@Tag(
+    name = "Pedidos",
+    description = "Operaciones para la gestión, consulta y procesamiento de pedidos en el sistema Sky Heart"
+)
 public class PedidoController {
 
     private final PedidoService pedidoService;
 
-    // 1. Crear pedido: POST http://localhost:8080/api/pedidos
-    @PostMapping
-    public ResponseEntity<PedidoDtoResponse> crearPedido(@Valid @RequestBody PedidoDto pedidoDto) {
-        return new ResponseEntity<>(pedidoService.crearPedido(pedidoDto), HttpStatus.CREATED);
+    public PedidoController(PedidoService pedidoService) {
+        this.pedidoService = pedidoService;
     }
 
-    // 2. Listar todos: GET http://localhost:8080/api/pedidos
+    // ==================================================
+    // 1. LISTAR TODOS LOS PEDIDOS
+    // ==================================================
+
+    @Operation(
+        summary = "Listar todos los pedidos",
+        description = """
+                Retorna una lista con todos los pedidos
+                registrados en el sistema.
+                Si no existen pedidos, retorna una lista vacía.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "200",
+            description = "Lista de pedidos consultada correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                array = @ArraySchema(
+                    schema = @Schema(implementation = PedidoDto.class)
+                )
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
     @GetMapping
-    public ResponseEntity<List<PedidoDtoResponse>> listarPedidos() {
-        return ResponseEntity.ok(pedidoService.listarPedidos());
+    public ResponseEntity<List<PedidoDto>> listarTodos() {
+        return ResponseEntity.ok(pedidoService.listarTodos());
     }
 
-    // 3. Buscar por ID: GET http://localhost:8080/api/pedidos/1
-    @GetMapping("/{id}")
-    public ResponseEntity<PedidoDtoResponse> obtenerPorId(@PathVariable Integer id) {
-        return ResponseEntity.ok(pedidoService.obtenerPorId(id));
+    // ==================================================
+    // 2. BUSCAR PEDIDO POR ID
+    // ==================================================
+
+    @Operation(
+        summary = "Buscar pedido por ID",
+        description = """
+                Permite consultar un pedido mediante
+                su identificador único.
+                El identificador se recibe en el cuerpo
+                de la solicitud HTTP.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "200",
+            description = "Pedido encontrado correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(implementation = PedidoDto.class)
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "400",
+            description = "Identificador inválido"
+        ),
+
+        @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @PostMapping("/buscar")
+    public ResponseEntity<PedidoDto> buscarPorId(
+            @Parameter(description = "Objeto que contiene el identificador del pedido")
+            @RequestBody PedidoDto dto) {
+
+        return ResponseEntity.ok(
+                pedidoService.buscarPorId(dto.getPedido())
+        );
     }
 
-    // 4. Actualizar pedido completo: PUT http://localhost:8080/api/pedidos/1
-    @PutMapping("/{id}")
-    public ResponseEntity<PedidoDtoResponse> actualizarPedido(
-            @PathVariable Integer id,
-            @Valid @RequestBody PedidoDto pedidoDto) {
-        return ResponseEntity.ok(pedidoService.actualizarPedido(id, pedidoDto));
+    // ==================================================
+    // 3. CREAR UN PEDIDO
+    // ==================================================
+
+    @Operation(
+        summary = "Crear un pedido",
+        description = """
+                Permite registrar un nuevo pedido
+                en el sistema Sky Heart.
+                Recibe la información del pedido
+                mediante el cuerpo de la solicitud HTTP.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "201",
+            description = "Pedido creado correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(implementation = PedidoDto.class)
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "400",
+            description = "Datos de entrada inválidos"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @PostMapping
+    public ResponseEntity<PedidoDto> crear(
+            @Parameter(description = "Datos del pedido que se desea registrar")
+            @RequestBody PedidoDto dto) {
+
+        PedidoDto creado = pedidoService.guardar(dto);
+
+        return ResponseEntity
+                .status(HttpStatus.CREATED)
+                .body(creado);
     }
 
-    // 5. Eliminar pedido: DELETE http://localhost:8080/api/pedidos/1
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> eliminarPedido(@PathVariable Integer id) {
-        pedidoService.eliminarPedido(id);
+    // ==================================================
+    // 4. ACTUALIZAR UN PEDIDO
+    // ==================================================
+
+    @Operation(
+        summary = "Actualizar un pedido",
+        description = """
+                Permite modificar la información de un pedido
+                existente mediante su identificador único.
+                Recibe los nuevos datos en el cuerpo
+                de la solicitud HTTP.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "200",
+            description = "Pedido actualizado correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(implementation = PedidoDto.class)
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "400",
+            description = "Datos de entrada inválidos"
+        ),
+
+        @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @PutMapping("/actualizar")
+    public ResponseEntity<PedidoDto> actualizar(
+            @Parameter(description = "Objeto con el identificador y los datos actualizados del pedido")
+            @RequestBody PedidoDto dto) {
+
+        return ResponseEntity.ok(
+                pedidoService.actualizar(dto.getPedido(), dto)
+        );
+    }
+
+    // ==================================================
+    // 5. CALCULAR TOTAL DEL PEDIDO
+    // ==================================================
+
+    @Operation(
+        summary = "Calcular total del pedido",
+        description = """
+                Permite calcular y actualizar el total
+                de un pedido mediante su identificador.
+                Recibe el identificador y el valor total
+                en el cuerpo de la solicitud HTTP.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "200",
+            description = "Total del pedido calculado correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(
+                    implementation = BigDecimal.class,
+                    example = "250000.00"
+                )
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "400",
+            description = "Datos de entrada inválidos"
+        ),
+
+        @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @PatchMapping("/total")
+    public ResponseEntity<BigDecimal> calcularTotal(
+            @Parameter(description = "Objeto que contiene el identificador y el total del pedido")
+            @RequestBody PedidoDto dto) {
+
+        return ResponseEntity.ok(
+                pedidoService.calcularTotal(dto.getPedido(), dto.getTotal())
+        );
+    }
+
+    // ==================================================
+    // 6. CAMBIAR ESTADO DEL PEDIDO
+    // ==================================================
+
+    @Operation(
+        summary = "Cambiar estado del pedido",
+        description = """
+                Permite modificar el estado de un pedido
+                mediante su identificador.
+                Recibe el identificador del pedido y
+                el nuevo estado en el cuerpo de la solicitud.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "200",
+            description = "Estado del pedido actualizado correctamente",
+            content = @Content(
+                mediaType = "application/json",
+                schema = @Schema(implementation = PedidoDto.class)
+            )
+        ),
+
+        @ApiResponse(
+            responseCode = "400",
+            description = "Datos de entrada inválidos"
+        ),
+
+        @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @PatchMapping("/estado")
+    public ResponseEntity<PedidoDto> cambiarEstado(
+            @Parameter(description = "Objeto que contiene el identificador del pedido y el nuevo estado")
+            @RequestBody PedidoDto dto) {
+
+        return ResponseEntity.ok(
+                pedidoService.cambiarEstado(dto.getPedido(), dto.getEstado())
+        );
+    }
+
+    // ==================================================
+    // 7. ELIMINAR UN PEDIDO
+    // ==================================================
+
+    @Operation(
+        summary = "Eliminar un pedido",
+        description = """
+                Permite eliminar un pedido
+                mediante su identificador único.
+                """
+    )
+    @ApiResponses(value = {
+
+        @ApiResponse(
+            responseCode = "204",
+            description = "Pedido eliminado correctamente. No retorna contenido."
+        ),
+
+        @ApiResponse(
+            responseCode = "404",
+            description = "Pedido no encontrado"
+        ),
+
+        @ApiResponse(
+            responseCode = "500",
+            description = "Error interno del servidor"
+        )
+    })
+    @DeleteMapping("/eliminar")
+    public ResponseEntity<Void> eliminar(
+            @Parameter(description = "Objeto que contiene el identificador del pedido que se va a eliminar")
+            @RequestBody PedidoDto dto) {
+
+        pedidoService.eliminar(dto.getPedido());
+
         return ResponseEntity.noContent().build();
     }
-
-    // @PatchMapping: Actualizaciones parciales (modifica solo un dato sin reenviar todo el pedido).
-    // 6. Asignar domiciliario: PATCH http://localhost:8080/api/pedidos/1/domiciliario/2
-    @PatchMapping("/{idPedido}/domiciliario/{idDomiciliario}")
-    public ResponseEntity<PedidoDtoResponse> asignarDomiciliario(
-            @PathVariable Integer idPedido,
-            @PathVariable Long idDomiciliario) {
-        return ResponseEntity.ok(pedidoService.asignarDomiciliario(idPedido, idDomiciliario));
-    }
-
-    // 7. Cambiar estado del pedido: PATCH http://localhost:8080/api/pedidos/1/estado/2
-    @PatchMapping("/{idPedido}/estado/{idEstadoPedido}")
-    public ResponseEntity<PedidoDtoResponse> cambiarEstado(
-            @PathVariable Integer idPedido,
-            @PathVariable Byte idEstadoPedido) {
-        return ResponseEntity.ok(pedidoService.cambiarEstado(idPedido, idEstadoPedido));
-    }
-
-    // 8. Buscar por numero de pedido: GET http://localhost:8080/api/pedidos/numero/PED-001
-    @GetMapping("/numero/{numeroPedido}")
-    public ResponseEntity<PedidoDtoResponse> buscarPorNumero(@PathVariable String numeroPedido) {
-        return ResponseEntity.ok(pedidoService.buscarPorNumeroPedido(numeroPedido));
-    }
-
-    // 9. Historial de pedidos de un cliente: GET http://localhost:8080/api/pedidos/cliente/1
-    @GetMapping("/cliente/{idCliente}")
-    public ResponseEntity<List<PedidoDtoResponse>> listarPorCliente(@PathVariable Long idCliente) {
-        return ResponseEntity.ok(pedidoService.listarPorCliente(idCliente));
-    }
-
-    // 10. Pedidos asignados a un domiciliario: GET http://localhost:8080/api/pedidos/domiciliario/2
-    @GetMapping("/domiciliario/{idDomiciliario}")
-    public ResponseEntity<List<PedidoDtoResponse>> listarPorDomiciliario(@PathVariable Long idDomiciliario) {
-        return ResponseEntity.ok(pedidoService.listarPorDomiciliario(idDomiciliario));
-    }
-
-    // 11. Filtrar por estado: GET http://localhost:8080/api/pedidos/estado/1
-    @GetMapping("/estado/{idEstadoPedido}")
-    public ResponseEntity<List<PedidoDtoResponse>> listarPorEstado(@PathVariable Byte idEstadoPedido) {
-        return ResponseEntity.ok(pedidoService.listarPorEstado(idEstadoPedido));
-    }
-
-    // @DateTimeFormat: Convierte el texto de la URL (ej: 2026-12-07) a LocalDate de Java.
-    // 12. Filtrar por fecha: GET http://localhost:8080/api/pedidos/fecha?fecha=2026-12-07
-    @GetMapping("/fecha")
-    public ResponseEntity<List<PedidoDtoResponse>> listarPorFecha(
-            @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha) {
-        return ResponseEntity.ok(pedidoService.listarPorFecha(fecha));
-    }
-
 }

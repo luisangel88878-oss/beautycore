@@ -1,14 +1,19 @@
 package com.sena.beautycore.dtos.pedidos;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import lombok.Data;
 
-@Data 
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
 public class MetodoPagoDto {
 
-    @NotBlank(message = "El nombre del metodo de pago es obligatorio")
-    @Size(max = 30, message = "El nombre no puede superar los 30 caracteres")
+    private Long id;
     private String nombreMetodoPago;
 }

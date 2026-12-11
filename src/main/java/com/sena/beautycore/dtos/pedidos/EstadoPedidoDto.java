@@ -1,15 +1,18 @@
 package com.sena.beautycore.dtos.pedidos;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
-import lombok.Data;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.experimental.SuperBuilder;
 
-@Data 
-
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@SuperBuilder
 public class EstadoPedidoDto {
 
-    @NotBlank(message = "El nombre del estado es obligatorio")
-@Size(max = 30, message = "El nombre del estado no puede superar los 30 caracteres")
-private String nombreEstado;
-
+    private Long id;
+    private String nombreEstado;
 }
